@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Tenant Authorization &amp; Access Control | Shahin Rahbariasl</title>
+<meta name="description" content="Plan account-level permissions, compare policy decisions and migrate a SaaS application safely. Includes a sample access matrix and rollout checklist.">
+<meta name="author" content="Shahin Rahbariasl">
+<link rel="canonical" href="https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multi-Tenant Authorization &amp; Access Control | Shahin Rahbariasl">
+<meta property="og:description" content="Plan account-level permissions, compare policy decisions and migrate a SaaS application safely. Includes a sample access matrix and rollout checklist.">
+<meta property="og:site_name" content="Shahin Rahbariasl">
+<meta property="og:url" content="https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/">
+<meta property="og:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta property="og:image:alt" content="Software consulting by Shahin Rahbariasl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multi-Tenant Authorization &amp; Access Control | Shahin Rahbariasl">
+<meta name="twitter:description" content="Plan account-level permissions, compare policy decisions and migrate a SaaS application safely. Includes a sample access matrix and rollout checklist.">
+<meta name="twitter:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta name="twitter:image:alt" content="Software consulting by Shahin Rahbariasl">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "url": "https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/",
+      "headline": "Designing permissions for a multi-tenant SaaS product",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shahinrahbariasl.github.io/#shahin",
+        "name": "Shahin Rahbariasl",
+        "url": "https://shahinrahbariasl.github.io/"
+      },
+      "description": "Plan account-level permissions, compare policy decisions and migrate a SaaS application safely. Includes a sample access matrix and rollout checklist.",
+      "mainEntityOfPage": "https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://shahinrahbariasl.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Software consulting",
+          "item": "https://shahinrahbariasl.github.io/engineering/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Account permissions",
+          "item": "https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../engineering.css"></head><body>
+<header><nav class="wrap" aria-label="Engineering"><a class="brand" href="../../"><i></i>Shahin Rahbariasl</a>
+<div class="links"><a href="../">Consulting</a><a href="../#projects">Projects</a><a href="../#resume">Résumé</a></div>
+<a class="button small" href="../#brief">Discuss a project</a></nav></header>
+<main class="guide wrap"><div class="label">Identity &amp; access management</div>
+<h1>Designing permissions for a multi-tenant SaaS product</h1><p class="byline">By <a class="textlink" href="../../">Shahin Rahbariasl</a> · Senior Software Engineer · Toronto</p>
+<p class="opening">A customer belongs to two organizations. She manages billing at one and can only read reports at the other. A single admin flag on her profile can’t describe both roles.</p><h2>Worked example</h2><p>Consider a reporting product where Alex is a billing manager at North and a viewer at South. Each decision must account for the user, the action, the active account and the account that owns the resource.</p>
+<div class="table"><table aria-label="Illustrative example"><thead><tr><th scope="col">Active account</th><th scope="col">Requested action</th><th scope="col">Expected decision</th></tr></thead>
+<tbody><tr><td>North</td><td>Edit a North invoice</td><td>Allow</td></tr><tr><td>South</td><td>Read a South report</td><td>Allow</td></tr><tr><td>South</td><td>Edit a South invoice</td><td>Deny</td></tr><tr><td>North</td><td>Read a South report in North’s context</td><td>Deny</td></tr></tbody></table></div>
+<h2>Make the account boundary explicit</h2><p>Authentication establishes who signed in. Authorization decides what that person can do in the current account. I’d resolve the resource owner on the server and check it against the account context before evaluating the role.</p><p>A policy engine such as Open Policy Agent can evaluate a shared set of rules. The application still owns the task of supplying trusted account and resource data and enforcing the result on every relevant operation.</p><h2>Compare decisions before switching over</h2><p>I’d run the proposed policy alongside the current one with the current decision still in force. Group differences by account, permission and action. A new allow needs review for unintended access. A new deny may interrupt a customer workflow.</p><p>After reviewing differences, roll out one account group at a time. Define a rollback path and a separate plan for revoking stale access so that reverting a deployment cannot silently restore a removed permission.</p>
+<h2>What I’d test before release</h2><ol><li>Run the same action in two organizations with different roles.</li><li>Remove a membership and check that older sessions lose access as expected.</li><li>Compare list, detail and export results for the same account and role.</li></ol>
+<div class="actions"><a class="textlink" href="../#identity">See my authorization work</a><a class="textlink" href="https://mfl-tools.vercel.app/schema/">Explore the schema designer</a></div>
+<section class="callout"><h2>Working together</h2><p>I can map your roles to real customer workflows, build a policy test suite and plan a staged migration with a documented rollback procedure.</p>
+<div class="actions"><a href="../?service=Identity%20and%20access#brief" class="button primary">Discuss a project</a><a href="../#guides" class="textlink">More engineering guides</a></div></section></main>
+<footer class="wrap"><a href="../../">Shahin Rahbariasl</a><a href="../">Software consulting</a></footer></body></html>

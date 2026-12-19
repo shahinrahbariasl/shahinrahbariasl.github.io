@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go Performance Consulting &amp; API Load Testing | Shahin Rahbariasl</title>
+<meta name="description" content="Trace tail latency in a Go service, estimate retry traffic and design a repeatable load test. Explore a worked example and an interactive traffic simulator.">
+<meta name="author" content="Shahin Rahbariasl">
+<link rel="canonical" href="https://shahinrahbariasl.github.io/engineering/go-performance/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Go Performance Consulting &amp; API Load Testing | Shahin Rahbariasl">
+<meta property="og:description" content="Trace tail latency in a Go service, estimate retry traffic and design a repeatable load test. Explore a worked example and an interactive traffic simulator.">
+<meta property="og:site_name" content="Shahin Rahbariasl">
+<meta property="og:url" content="https://shahinrahbariasl.github.io/engineering/go-performance/">
+<meta property="og:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta property="og:image:alt" content="Software consulting by Shahin Rahbariasl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Go Performance Consulting &amp; API Load Testing | Shahin Rahbariasl">
+<meta name="twitter:description" content="Trace tail latency in a Go service, estimate retry traffic and design a repeatable load test. Explore a worked example and an interactive traffic simulator.">
+<meta name="twitter:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta name="twitter:image:alt" content="Software consulting by Shahin Rahbariasl">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "url": "https://shahinrahbariasl.github.io/engineering/go-performance/",
+      "headline": "Why a Go API slows down under load",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shahinrahbariasl.github.io/#shahin",
+        "name": "Shahin Rahbariasl",
+        "url": "https://shahinrahbariasl.github.io/"
+      },
+      "description": "Trace tail latency in a Go service, estimate retry traffic and design a repeatable load test. Explore a worked example and an interactive traffic simulator.",
+      "mainEntityOfPage": "https://shahinrahbariasl.github.io/engineering/go-performance/",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://shahinrahbariasl.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Software consulting",
+          "item": "https://shahinrahbariasl.github.io/engineering/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Go performance",
+          "item": "https://shahinrahbariasl.github.io/engineering/go-performance/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../engineering.css"></head><body>
+<header><nav class="wrap" aria-label="Engineering"><a class="brand" href="../../"><i></i>Shahin Rahbariasl</a>
+<div class="links"><a href="../">Consulting</a><a href="../#projects">Projects</a><a href="../#resume">Résumé</a></div>
+<a class="button small" href="../#brief">Discuss a project</a></nav></header>
+<main class="guide wrap"><div class="label">Backend performance &amp; reliability</div>
+<h1>Why a Go API slows down under load</h1><p class="byline">By <a class="textlink" href="../../">Shahin Rahbariasl</a> · Senior Software Engineer · Toronto</p>
+<p class="opening">The average request takes 40 ms, but customers report timeouts during a sale. Before adding servers, I’d inspect the slowest requests and count how much work each incoming request creates.</p><h2>Worked example</h2><p>Suppose a checkout API receives 1,000 requests per second. One fifth of the downstream calls time out. If each failed attempt retries with the same failure probability, the downstream service sees the following load.</p>
+<div class="table"><table aria-label="Illustrative example"><thead><tr><th scope="col">Policy</th><th scope="col">Extra calls per second</th><th scope="col">Total attempts per second</th></tr></thead>
+<tbody><tr><td>No retries</td><td>0</td><td>1,000</td></tr><tr><td>One retry</td><td>200</td><td>1,200</td></tr><tr><td>Two retries</td><td>200 + 40</td><td>1,240</td></tr><tr><td>Three retries</td><td>200 + 40 + 8</td><td>1,248</td></tr></tbody></table></div>
+<h2>Find the queue before changing the code</h2><p>Separate time waiting for a connection from time running a query. Compare p50, p95 and p99 response times with pool use, queue depth and downstream request rates over the same interval. The p99 is the time within which 99% of requests complete.</p><p>If the database is saturated, a larger connection pool can simply move the queue. If CPU is busy, a Go CPU profile can show which code paths are consuming the time. For blocking, I’d inspect goroutines and contention instead.</p><h2>Give retries a budget</h2><p>The example assumes independent failures. In a real overload, retries compete with the original work and can raise the failure rate. I’d cap attempts, pass a request deadline through the Go context and retry only operations that are safe to repeat.</p><p>A useful test compares successful user requests, latency and extra downstream attempts under the same traffic pattern. Lower latency alone can be misleading if the service rejects more work.</p>
+<h2>What I’d test before release</h2><ol><li>Replay the same baseline, surge and recovery periods before and after the change.</li><li>Record completion rate and tail latency alongside queue depth and attempt counts.</li><li>Test a slow dependency and confirm that canceled requests release resources.</li></ol>
+<div class="actions"><a class="textlink" href="../#exchange">See my real-time auction work</a><a class="textlink" href="https://mfl-tools.vercel.app/loadlab/">Run the LoadLab simulation</a></div>
+<section class="callout"><h2>Working together</h2><p>I can profile a slow service, isolate the bottleneck and deliver a benchmark your engineers can run again before the next release.</p>
+<div class="actions"><a href="../?service=Performance%20review#brief" class="button primary">Discuss a project</a><a href="../#guides" class="textlink">More engineering guides</a></div></section></main>
+<footer class="wrap"><a href="../../">Shahin Rahbariasl</a><a href="../">Software consulting</a></footer></body></html>

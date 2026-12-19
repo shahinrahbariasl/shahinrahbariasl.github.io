@@ -5,4 +5,8 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/</loc></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/api-integration/</loc></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/go-performance/</loc></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/</loc></url>
 </urlset>

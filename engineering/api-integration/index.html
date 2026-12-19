@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Integration &amp; Order Automation | Shahin Rahbariasl</title>
+<meta name="description" content="A practical API integration example for stores, warehouses and billing systems. See how to handle duplicate webhooks, timeouts and order reconciliation.">
+<meta name="author" content="Shahin Rahbariasl">
+<link rel="canonical" href="https://shahinrahbariasl.github.io/engineering/api-integration/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="API Integration &amp; Order Automation | Shahin Rahbariasl">
+<meta property="og:description" content="A practical API integration example for stores, warehouses and billing systems. See how to handle duplicate webhooks, timeouts and order reconciliation.">
+<meta property="og:site_name" content="Shahin Rahbariasl">
+<meta property="og:url" content="https://shahinrahbariasl.github.io/engineering/api-integration/">
+<meta property="og:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta property="og:image:alt" content="Software consulting by Shahin Rahbariasl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API Integration &amp; Order Automation | Shahin Rahbariasl">
+<meta name="twitter:description" content="A practical API integration example for stores, warehouses and billing systems. See how to handle duplicate webhooks, timeouts and order reconciliation.">
+<meta name="twitter:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta name="twitter:image:alt" content="Software consulting by Shahin Rahbariasl">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "url": "https://shahinrahbariasl.github.io/engineering/api-integration/",
+      "headline": "How to retry an order without charging twice",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shahinrahbariasl.github.io/#shahin",
+        "name": "Shahin Rahbariasl",
+        "url": "https://shahinrahbariasl.github.io/"
+      },
+      "description": "A practical API integration example for stores, warehouses and billing systems. See how to handle duplicate webhooks, timeouts and order reconciliation.",
+      "mainEntityOfPage": "https://shahinrahbariasl.github.io/engineering/api-integration/",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://shahinrahbariasl.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Software consulting",
+          "item": "https://shahinrahbariasl.github.io/engineering/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "API integration",
+          "item": "https://shahinrahbariasl.github.io/engineering/api-integration/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../engineering.css"></head><body>
+<header><nav class="wrap" aria-label="Engineering"><a class="brand" href="../../"><i></i>Shahin Rahbariasl</a>
+<div class="links"><a href="../">Consulting</a><a href="../#projects">Projects</a><a href="../#resume">Résumé</a></div>
+<a class="button small" href="../#brief">Discuss a project</a></nav></header>
+<main class="guide wrap"><div class="label">Order management &amp; integrations</div>
+<h1>How to retry an order without charging twice</h1><p class="byline">By <a class="textlink" href="../../">Shahin Rahbariasl</a> · Senior Software Engineer · Toronto</p>
+<p class="opening">A store sends an order to a warehouse and a billing provider. Inventory updates, but the billing request times out. Should the store try the entire order again?</p><h2>Worked example</h2><p>Start by finding out what actually failed. A timeout means the caller didn’t receive a response. The provider might still have accepted the payment.</p>
+<div class="table"><table aria-label="Illustrative example"><thead><tr><th scope="col">Step</th><th scope="col">Evidence</th><th scope="col">Safe next action</th></tr></thead>
+<tbody><tr><td>Order received</td><td>Order 1048 already exists</td><td>Return its current status</td></tr><tr><td>Stock reserved</td><td>Reservation ID recorded</td><td>Keep that reservation</td></tr><tr><td>Payment uncertain</td><td>No response from provider</td><td>Look up the payment by its original key</td></tr><tr><td>Payment confirmed</td><td>Provider reference recorded</td><td>Mark the order paid exactly once</td></tr></tbody></table></div>
+<h2>Give each operation a stable identity</h2><p>An order can have several legitimate payment attempts or partial refunds. I’d give each business operation its own key, such as order-1048-payment-1. Retrying that payment reuses its key. Starting a new payment requires a new operation.</p><p>For two simultaneous deliveries, a database uniqueness constraint on the operation key prevents both workers from claiming the same job. A separate event ID lets the receiver recognize repeated webhook deliveries.</p><h2>Keep the record and the work together</h2><p>A common failure happens between committing the order and publishing its event. Writing a pending event in the same database transaction lets a background worker publish it later. That worker can still deliver duplicates, so each consumer needs its own record of completed work.</p><p>If a payment provider cannot look up a request or enforce an idempotency key, leave an uncertain charge pending for reconciliation. Automatically retrying it could bill the customer twice.</p>
+<h2>What I’d test before release</h2><ol><li>Send the same webhook twice, then send it concurrently. Expect one reservation.</li><li>Simulate a successful charge whose response is lost. Confirm that the retry finds the original payment.</li><li>Stop the publisher after saving the order. Restart it and verify that the pending event is delivered.</li></ol>
+<div class="actions"><a class="textlink" href="../#top">Try the order replay demo</a><a class="textlink" href="https://mfl-tools.vercel.app/api-studio/">Explore API Studio</a></div>
+<section class="callout"><h2>Working together</h2><p>I can connect one order flow end to end, document the API contract and give operators a report of unresolved orders with a safe way to retry them.</p>
+<div class="actions"><a href="../?service=API%20or%20data%20integration#brief" class="button primary">Discuss a project</a><a href="../#guides" class="textlink">More engineering guides</a></div></section></main>
+<footer class="wrap"><a href="../../">Shahin Rahbariasl</a><a href="../">Software consulting</a></footer></body></html>

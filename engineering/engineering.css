@@ -125,6 +125,9 @@ nav {
   gap: 10px;
   white-space: nowrap;
 }
+.brand small {
+  font: inherit;
+}
 .brand i {
   width: 10px;
   height: 10px;
@@ -543,6 +546,21 @@ article p {
   font-size: 1.42rem;
   margin-bottom: 18px;
 }
+#resume h2 {
+  text-wrap: balance;
+}
+#resume .bio h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+#resume .bio h3 small {
+  display: block;
+  color: var(--copy);
+  font: 400 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: normal;
+  margin-top: 3px;
+}
 .bio .actions:last-child {
   gap: 22px;
 }
@@ -768,6 +786,18 @@ footer {
   }
   article {
     padding: 20px;
+  }
+}
+@media (max-width: 420px), (min-width: 731px) and (max-width: 790px) {
+  .brand span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .brand small {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: var(--copy);
   }
 }
 @media (max-width: 365px) {

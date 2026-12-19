@@ -224,7 +224,7 @@
 
 // Keep the original anchors and descriptions, with touch scrolling and keyboard controls.
 for (const section of document.querySelectorAll('#work,#music,#photo')) {
-  const cards=[...section.querySelectorAll('.init a.icard')].filter(a=>/\/(system-design|loadlab|schema|promptlab|api-studio|kafka-lab|groove|audio-splitter|mixlab|release-kit|palette|photolab)\/$/.test(a.pathname));
+  const cards=[...section.querySelectorAll('.init a.icard')].filter(a=>/\/(slice|proofroom|tracescope|intent-lab|system-design|loadlab|schema|promptlab|api-studio|kafka-lab|groove|audio-splitter|mixlab|release-kit|palette|photolab)\/$/.test(a.pathname));
   if(!cards.length)continue;
   const source=cards[0].parentElement;
   const shelf=document.createElement('div');

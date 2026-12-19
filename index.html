@@ -367,17 +367,19 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 }
 </script>
 <meta property="og:image:alt" content="Shahin Rahbariasl — code, music and photography in Toronto">
-</head>
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="sequence.css"><script defer src="sequence.js"></script></head>
 <body>
 
 <div id="progress"></div>
-<div id="glow"></div>
+
 
 <!-- NAV -->
 <nav id="nav">
   <div class="nav-inner">
     <a href="#top" class="logo"><span class="dot"></span> Shahin Rahbariasl</a>
-    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    <div class="burger" id="burger" role="button" tabindex="0" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></div>
     <div class="nav-links" id="navlinks">
       <a href="#work">Work</a>
       <a href="#research">Publications</a>
@@ -393,14 +395,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="hero-aurora"></div>
-  <canvas id="bg-canvas"></canvas>
+
   <div class="hero-grad"></div>
   <div class="hero-noise"></div>
   <div class="hero-inner">
     <span class="eyebrow"><span class="live"></span> Toronto · Senior Software Engineer @ Index Exchange</span>
     <h1>Build at the<br><span class="last">speed of</span></h1>
-    <div class="rotator">
-      <div class="track" id="rotTrack">
+    <div class="rotator" role="img" aria-label="Code, music, light.">
+      <div class="track" id="rotTrack" aria-hidden="true">
         <div class="word c">code.</div>
         <div class="word m">music.</div>
         <div class="word p">light.</div>
@@ -412,6 +414,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
       <a href="#work" class="btn btn-primary">Explore my work →</a>
       <a href="#music" class="btn btn-ghost">▶ Listen to MFL</a>
       <a href="engineering/" class="btn btn-ghost" style="border-color:rgba(22,194,163,.45);color:var(--code)">Software consulting</a>
+    </div>
+  </div>
+  <div class="sculpt">
+    <canvas id="form" aria-hidden="true"></canvas>
+    <div class="controls" role="group" aria-label="Explore disciplines">
+      <div class="picker">
+        <button aria-pressed="true">Code</button><button aria-pressed="false">Music</button><button aria-pressed="false">Light</button>
+      </div>
+      <button class="playform" aria-label="Pause animation"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg></button>
     </div>
   </div>
   <div class="scroll-hint"><div class="mouse"></div>Scroll</div>
@@ -675,27 +686,6 @@ addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
 burger.onclick=()=>{navlinks.classList.toggle('open');[...burger.children].forEach(s=>s.style.transition='.3s')};
 navlinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navlinks.classList.remove('open'));
 
-/* spotlight glow follows cursor (desktop) */
-const glow=document.getElementById('glow');
-if(matchMedia('(pointer:fine)').matches){
-  addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
-}else{glow.style.display='none';}
-
-/* hero word rotator — track has N words ending in a duplicate of the first for a seamless loop.
-   translateY % is relative to the track's full height, so one step = 100/N %. */
-const track=document.getElementById('rotTrack');
-const N=track.children.length;        // 4 (code, music, light, code)
-const STEP=100/N;                     // 25% = exactly one word
-let ri=0;const EASE='transform .7s cubic-bezier(.2,.7,.2,1)';
-setInterval(()=>{
-  ri++;
-  track.style.transition=EASE;
-  track.style.transform=`translateY(-${ri*STEP}%)`;
-  if(ri===N-1){ // landed on the duplicate first word — after the slide, snap back to real index 0
-    setTimeout(()=>{track.style.transition='none';track.style.transform='translateY(0)';ri=0;},720);
-  }
-},2200);
-
 /* reveal on scroll */
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -721,7 +711,7 @@ const gallery=document.getElementById('gallery');const srcs=[];
 shots.forEach((sh,i)=>{
   const url=`https://picsum.photos/seed/${sh.s}/${sh.r.replace('/','/')}`;
   srcs.push(`https://picsum.photos/seed/${sh.s}/1200/1500`);
-  const div=document.createElement('div');div.className='shot reveal';div.dataset.i=i;
+  const div=document.createElement('div');div.className='shot reveal';div.dataset.i=i;div.setAttribute('role','button');div.tabIndex=0;div.setAttribute('aria-label',sh.t);
   div.style.transitionDelay=((i%3)*0.08)+'s';
   div.innerHTML=`<img loading="lazy" src="${url}" alt="${sh.t}"/><div class="ov"><div class="cap"><small>${sh.cat}</small>${sh.t}</div></div>`;
   gallery.appendChild(div);
@@ -740,74 +730,6 @@ document.getElementById('lbPrev').onclick=()=>move(-1);
 lb.onclick=e=>{if(e.target===lb)close();};
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);});
 
-/* ===== HERO BACKGROUND: floating connected particles ===== */
-(function(){
-  const c=document.getElementById('bg-canvas'),x=c.getContext('2d');let w,h,pts,raf;
-  const COLORS=['rgba(22,194,163,','rgba(176,107,255,','rgba(255,177,92,'];
-  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;}
-  function init(){size();const n=Math.min(70,Math.floor(innerWidth/22));pts=[];
-    for(let i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25*devicePixelRatio,vy:(Math.random()-.5)*.25*devicePixelRatio,c:COLORS[i%3],r:(Math.random()*1.6+.6)*devicePixelRatio});}
-  function loop(){x.clearRect(0,0,w,h);
-    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.c+'.9)';x.fill();}
-    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy),max=130*devicePixelRatio;
-      if(d<max){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
-        x.strokeStyle=a.c+(0.12*(1-d/max))+')';x.lineWidth=1*devicePixelRatio;x.stroke();}}
-    raf=requestAnimationFrame(loop);}
-  init();loop();
-  let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(init,200);});
-})();
-
-/* ===== APPLE-STYLE MOTION ===== */
-(function(){
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const fine=matchMedia('(pointer:fine)').matches;
-
-  /* scroll progress bar */
-  const bar=document.getElementById('progress');
-  const doc=document.documentElement;
-  const onScroll=()=>{const p=doc.scrollTop/((doc.scrollHeight-doc.clientHeight)||1);bar.style.width=(p*100)+'%';};
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  if(reduce)return;
-
-  /* hero parallax — content rises & fades, aurora drifts slower (depth) */
-  const heroInner=document.querySelector('.hero-inner');
-  const aurora=document.querySelector('.hero-aurora');
-  let ht=false;
-  function heroPar(){
-    const y=scrollY;
-    if(y<innerHeight){
-      if(heroInner){heroInner.style.transform='translateY('+(y*0.2)+'px)';heroInner.style.opacity=String(Math.max(0,1-y/(innerHeight*0.72)));}
-      if(aurora){aurora.style.marginTop=(y*0.12)+'px';}
-    }
-    ht=false;
-  }
-  addEventListener('scroll',()=>{if(!ht){requestAnimationFrame(heroPar);ht=true;}},{passive:true});
-
-  if(!fine)return; /* magnetic + tilt are mouse-only */
-
-  /* magnetic buttons */
-  document.querySelectorAll('.btn-primary,.nav-cta').forEach(btn=>{
-    btn.addEventListener('mousemove',e=>{
-      const r=btn.getBoundingClientRect();
-      btn.style.transform='translate('+((e.clientX-(r.left+r.width/2))*0.22)+'px,'+((e.clientY-(r.top+r.height/2))*0.32)+'px)';
-    });
-    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
-  });
-
-  /* 3D tilt cards */
-  document.querySelectorAll('.craft,.mcard,.now-card,.icard').forEach(card=>{
-    card.addEventListener('mouseenter',()=>{card.style.transition='transform .1s linear';});
-    card.addEventListener('mousemove',e=>{
-      const r=card.getBoundingClientRect();
-      const px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
-      card.style.transform='perspective(820px) rotateX('+(-py*5)+'deg) rotateY('+(px*6)+'deg) translateY(-6px)';
-    });
-    card.addEventListener('mouseleave',()=>{card.style.transition='transform .5s var(--ease)';card.style.transform='';});
-  });
-})();
 </script>
 </body>
 </html>

@@ -895,3 +895,58 @@ footer {
 @media (max-width: 620px) {
   .live-projects {grid-template-columns: 1fr;margin-top: 36px}
 }
+
+.process {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 42px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px;
+}
+.process li {
+  counter-increment: step;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.process li:before {
+  content: counter(step);
+  color: var(--teal);
+  font: 600 0.95rem Space, system-ui, sans-serif;
+}
+.process h3 {
+  font-size: 1.12rem;
+  margin: 9px 0 11px;
+}
+.process p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.contact {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.contact[hidden] {
+  display: none;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+@media (max-width: 970px) {
+  .process {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .process,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}

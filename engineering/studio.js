@@ -106,6 +106,57 @@ function brief() {
       : "")
   );
 }
+// Set to the approved client portal address at launch. Until then the form opens an email draft.
+const portal = document.querySelector('meta[name="mfl-portal"]')?.content || "";
+if (portal) {
+  $("contact").hidden = $("contact").disabled = false;
+  $("send").textContent = "Send project brief";
+  $("hint").textContent =
+    "Your details are used only to reply to this inquiry. You’ll get a confirmation by email.";
+}
+async function sendBrief() {
+  $("send").disabled = true;
+  $("hint").textContent = "Sending…";
+  try {
+    const response = await fetch(portal + "/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: $("person").value,
+        email: $("email").value,
+        company: $("company").value,
+        budget: $("budget").value,
+        website: $("website").value,
+        kind: $("kind").value,
+        goal: $("goal").value,
+        timing: $("timing").value,
+        source: "engineering",
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw Error(result.error);
+    $("request").reset();
+    $("hint").textContent =
+      "Thanks. Your brief was sent and I’ll reply by email.";
+    if (/^https:\/\//.test(result.booking || "")) {
+      const link = document.createElement("a");
+      link.href = result.booking;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "textlink";
+      link.textContent = " Book a call ↗";
+      $("hint").append(link);
+    }
+  } catch (error) {
+    $("hint").textContent =
+      (error instanceof TypeError || !error.message
+        ? "Your brief wasn’t sent."
+        : error.message) +
+      " You can copy it and email shahin.rahbari@gmail.com.";
+  } finally {
+    $("send").disabled = false;
+  }
+}
 $("goal").oninput = () => $("goal").setCustomValidity("");
 function validBrief() {
   $("goal").setCustomValidity(
@@ -116,6 +167,7 @@ function validBrief() {
 $("request").onsubmit = (e) => {
   e.preventDefault();
   if (!validBrief()) return;
+  if (portal) return sendBrief();
   $("hint").textContent =
     "If your email app didn’t open, copy the brief and email shahin.rahbari@gmail.com.";
   location.href =

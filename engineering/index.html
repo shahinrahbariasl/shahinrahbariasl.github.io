@@ -88,7 +88,7 @@
       <nav class="wrap" aria-label="Engineering">
         <a class="brand" href="../"><i></i><span>MFL <small>Software Solutions</small></span></a>
         <div class="links">
-          <a href="#services">Services</a><a href="#projects">Projects</a
+          <a href="#services">Services</a><a href="#process">Process</a><a href="#projects">Projects</a
           ><a href="#resume">Résumé</a>
         </div>
         <a class="button small" href="#brief">Discuss a project</a>
@@ -616,6 +616,18 @@
         </div>
       </section>
 
+      <section class="wrap band" id="process">
+        <div class="label">How a project works</div>
+        <h2>You approve each step.</h2>
+        <ol class="process">
+          <li><h3>Talk it through</h3><p>Send a short brief. I’ll reply with questions, or suggest a call if it looks like a fit.</p></li>
+          <li><h3>Start with discovery</h3><p>For larger or uncertain work, a small fixed-price discovery tests the hardest part first. You keep the plan either way.</p></li>
+          <li><h3>Agree on scope and price</h3><p>You get a written proposal with milestones, what’s included and what isn’t. Work begins after we both sign an agreement.</p></li>
+          <li><h3>Review as it’s built</h3><p>Each milestone comes with something you can try. You approve it or tell me what needs to change. Extra work gets a price first.</p></li>
+          <li><h3>Launch and hand over</h3><p>You receive the source, tests, deployment instructions and a walkthrough.</p></li>
+        </ol>
+      </section>
+
       <section class="wrap band" id="guides">
         <div class="label">Engineering guides</div>
         <h2>Design decisions in practice.</h2>
@@ -736,6 +748,13 @@
                 placeholder="Our team manages orders in three spreadsheets. We need a single view of overdue jobs and who owns each one."
               ></textarea>
             </label>
+            <fieldset id="contact" class="contact" hidden disabled>
+              <label>Your name<input id="person" name="name" autocomplete="name" maxlength="100" required /></label>
+              <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+              <label>Company (optional)<input id="company" name="company" autocomplete="organization" maxlength="120" /></label>
+              <label>Budget (optional)<select id="budget"><option value="">Not sure yet</option><option>Under $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>Over $50,000</option></select></label>
+              <input id="website" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            </fieldset>
             <label
               >Timing or constraints (optional)<input
                 id="timing"
@@ -743,7 +762,7 @@
                 placeholder="Launch date, existing tools or budget range"
             /></label>
             <div class="actions">
-              <button class="button primary" type="submit">
+              <button class="button primary" type="submit" id="send">
                 Open email draft</button
               ><button class="button" type="button" id="copy">
                 Copy brief

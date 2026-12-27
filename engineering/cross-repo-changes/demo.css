@@ -33,3 +33,4 @@
 .guide .demonote{font-size:.94rem;color:var(--muted)}
 .guide .scope{font-size:.88rem;line-height:1.6;color:var(--muted);margin:0}
 @media(max-width:620px){.code pre{font-size:.78rem;padding:12px}.picks button{font-size:.86rem;padding:13px 8px}.result{padding:18px 16px}.lensmap text{font-size:22px}.lensmap .edge{font-size:19px}}
+.lens .demohead img,#coming-soon h2 img{display:block;height:auto}

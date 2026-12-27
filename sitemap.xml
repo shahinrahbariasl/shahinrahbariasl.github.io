@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://shahinrahbariasl.github.io/</loc>
+    <loc>https://shahinrahbariasl.github.io/</loc><lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://shahinrahbariasl.github.io/engineering/</loc></url>
-  <url><loc>https://shahinrahbariasl.github.io/engineering/api-integration/</loc></url>
-  <url><loc>https://shahinrahbariasl.github.io/engineering/go-performance/</loc></url>
-  <url><loc>https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/</loc></url>
-  <url><loc>https://shahinrahbariasl.github.io/engineering/cross-repo-changes/</loc></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/api-integration/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/go-performance/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/multi-tenant-authorization/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://shahinrahbariasl.github.io/engineering/cross-repo-changes/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

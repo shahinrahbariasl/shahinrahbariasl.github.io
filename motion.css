@@ -151,3 +151,4 @@ nav.scrolled:has(.open){backdrop-filter:none;-webkit-backdrop-filter:none}
   #form{width:min(74vw,285px);margin-inline:auto}
   .picker button{width:clamp(64px,20vw,76px)}
 }
+.hero h1 .hero-name{display:block;font-size:clamp(19px,2vw,27px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin-bottom:14px}

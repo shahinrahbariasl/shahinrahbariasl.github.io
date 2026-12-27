@@ -24,3 +24,4 @@ header.over-night{background:#081412e0;border-color:#ffffff1c}header.over-night 
 .night:before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
 background:radial-gradient(46% 620px at 84% 560px,#1a5c5033,transparent),linear-gradient(180deg,var(--pg) 0,#e6ebdf 40px,#c3dbcf 85px,#8dbdb0 135px,#4f8b80 182px,#235349 226px,#0f2b27 268px,#081412 320px,#081412 calc(100% - 320px),#102b28 calc(100% - 268px),#2a5650 calc(100% - 226px),#5f9288 calc(100% - 182px),#a0c6ba calc(100% - 135px),#d3e2d6 calc(100% - 85px),#ebeee3 calc(100% - 40px),var(--pg) 100%)}
 .night #choices button{border-left-color:#34413f}
+@media(min-width:761px){.reading.four{grid-template-columns:1fr 1fr;gap:10px 44px}}

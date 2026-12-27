@@ -538,6 +538,30 @@
               </p>
             </article>
             <article
+              id="atlaslens"
+              data-title="Cross-repository checks"
+              data-org="Independent work · Coming soon"
+            >
+              <div class="label">AtlasLens · Coming soon</div>
+              <h3>Catching the change that breaks another team</h3>
+              <p>
+                A pull request can pass every test in its own repository and
+                still break a service in another one. I’m building AtlasLens to
+                check each change against every repository that depends on it.
+              </p>
+              <p>
+                It reads what each service provides and uses, compares the two
+                sides and names the line that would fail. It also checks open
+                pull requests against each other, because two safe changes can
+                break something together.
+              </p>
+              <div class="callout"><b>How it decides</b><p>The verdict comes from fixed rules, with the file and line behind each finding. When it can’t check something important, it says so instead of passing the change.</p></div>
+              <p class="tools">Go · gRPC · OpenAPI · GraphQL · Kafka · GitHub · GitLab</p>
+              <div class="actions">
+                <a class="button small" href="cross-repo-changes/">Try the demo</a>
+              </div>
+            </article>
+            <article
               id="mfl"
               data-title="Developer tools"
               data-org="Independent work"
@@ -623,10 +647,11 @@
       <section class="wrap band" id="guides">
         <div class="label">Engineering guides</div>
         <h2>Design decisions in practice.</h2>
-        <div class="reading">
+        <div class="reading four">
           <a href="api-integration/"><span>Order management &amp; integrations</span><h3>How to retry an order without charging twice</h3></a>
           <a href="go-performance/"><span>Backend performance &amp; reliability</span><h3>Why a Go API slows down under load</h3></a>
           <a href="multi-tenant-authorization/"><span>Identity &amp; access management</span><h3>Designing permissions for a multi-tenant SaaS product</h3></a>
+          <a href="cross-repo-changes/"><span>Architecture &amp; code review</span><h3>Why a passing pull request can still break another service</h3></a>
         </div>
       </section>
       <section class="wrap band" id="resume">

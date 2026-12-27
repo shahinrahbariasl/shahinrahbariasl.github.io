@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-Repository Breaking Changes &amp; AtlasLens | MFL Software Solutions</title>
+<meta name="description" content="A pull request can pass its own tests and still break a service in another repository. Try three sample changes and see how AtlasLens, coming soon, checks them.">
+<meta name="author" content="Shahin Rahbariasl">
+<link rel="canonical" href="https://shahinrahbariasl.github.io/engineering/cross-repo-changes/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cross-Repository Breaking Changes &amp; AtlasLens | MFL Software Solutions">
+<meta property="og:description" content="A pull request can pass its own tests and still break a service in another repository. Try three sample changes and see how AtlasLens, coming soon, checks them.">
+<meta property="og:site_name" content="MFL Software Solutions">
+<meta property="og:url" content="https://shahinrahbariasl.github.io/engineering/cross-repo-changes/">
+<meta property="og:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta property="og:image:alt" content="Software consulting by Shahin Rahbariasl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cross-Repository Breaking Changes &amp; AtlasLens | MFL Software Solutions">
+<meta name="twitter:description" content="A pull request can pass its own tests and still break a service in another repository. Try three sample changes and see how AtlasLens, coming soon, checks them.">
+<meta name="twitter:image" content="https://shahinrahbariasl.github.io/engineering/preview.jpg">
+<meta name="twitter:image:alt" content="Software consulting by Shahin Rahbariasl">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "url": "https://shahinrahbariasl.github.io/engineering/cross-repo-changes/",
+      "headline": "Why a passing pull request can still break another service",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shahinrahbariasl.github.io/#shahin",
+        "name": "Shahin Rahbariasl",
+        "url": "https://shahinrahbariasl.github.io/"
+      },
+      "description": "A pull request can pass its own tests and still break a service in another repository. Try three sample changes and see how AtlasLens, coming soon, checks them.",
+      "mainEntityOfPage": "https://shahinrahbariasl.github.io/engineering/cross-repo-changes/",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://shahinrahbariasl.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Software consulting",
+          "item": "https://shahinrahbariasl.github.io/engineering/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cross-repository changes",
+          "item": "https://shahinrahbariasl.github.io/engineering/cross-repo-changes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../engineering.css"><link rel="stylesheet" href="../reading.css"><link rel="stylesheet" href="../paper.css"><link rel="stylesheet" href="demo.css"><script defer src="../reading.js"></script><script defer src="demo.js"></script></head><body>
+<header><nav class="wrap" aria-label="Engineering"><a class="brand" href="../../"><i></i><span>MFL <small>Software Solutions</small></span></a>
+<div class="links"><a href="../">Consulting</a><a href="../#projects">Projects</a><a href="../#resume">Résumé</a></div>
+<a class="button small" href="../#brief">Discuss a project</a></nav></header>
+<main class="guide wrap"><div class="label">Architecture &amp; code review</div>
+<h1>Why a passing pull request can still break another service</h1><p class="byline">By <a class="textlink" href="../../">Shahin Rahbariasl</a> · Senior Software Engineer · Toronto</p>
+<p class="opening">A pull request removes a method nobody in the repository calls. The tests pass and a colleague approves it. Then the orders service fails, because it called that method from a repository nobody in the review had open.</p>
+<p>Both facts were already written down. One repository says it provides the method and another says it uses it, but code review shows one repository at a time. I’m building AtlasLens to put the two side by side before the merge.</p>
+<h2>Try three changes</h2><p>A made-up shop has a catalog service, an orders service and a website, each in its own repository. Pick a change to see what AtlasLens found.</p>
+<section class="demo lens" data-case="removed" aria-label="Interactive example of AtlasLens checking three changes">
+<div class="demohead"><h3>AtlasLens</h3><span>Recorded results · sample code</span></div>
+<div class="picks" role="group" aria-label="Choose a change" hidden>
+<button type="button" data-pick="removed" aria-pressed="true">Remove a gRPC method</button><button type="button" data-pick="pair" aria-pressed="false">Remove an unused route</button><button type="button" data-pick="tidy" aria-pressed="false">Tidy up orders</button></div>
+<svg class="lensmap" viewBox="0 0 640 210" role="img" aria-label="The orders service calls GetProduct on the catalog service. An open change to the website starts to call GET /v1/products on the catalog service.">
+<g fill="none" stroke-width="2" stroke-linecap="round"><path class="to-orders" d="M200 105 C310 105 310 52 440 52"/><path class="to-web" d="M200 105 C310 105 310 158 440 158" stroke-dasharray="6 7"/></g>
+<g class="box catalog"><rect x="40" y="75" width="160" height="60" rx="13"/><text x="120" y="111">catalog</text></g>
+<g class="box orders"><rect x="440" y="22" width="160" height="60" rx="13"/><text x="520" y="58">orders</text></g>
+<g class="box web"><rect x="440" y="128" width="160" height="60" rx="13"/><text x="520" y="164">web</text></g>
+<text class="edge" x="318" y="44">GetProduct</text><text class="edge" x="318" y="183">GET /v1/products</text></svg>
+<div class="results" aria-live="polite">
+<div class="result" id="removed"><p class="verdict"><strong>Blocked</strong><span>1 must fix</span></p>
+<p>The catalog team removes a method it calls deprecated. The orders service still calls it.</p>
+<div class="code"><figure><figcaption>catalog · proto/catalog.proto:6</figcaption><pre tabindex="0"><del>- rpc GetProduct(GetProductRequest)
+      returns (Product);</del></pre></figure>
+<figure><figcaption>orders · internal/http/create.go:15</figcaption><pre tabindex="0"><mark>c.GetProduct(r.Context(),
+  &amp;catalogpb.GetProductRequest{…})</mark></pre></figure></div>
+<p><b>Suggested fix</b> Keep the method until orders has moved to its replacement, then remove it in a later change.</p></div>
+<div class="result" id="pair"><p class="verdict"><strong>Needs review</strong><span>1 note · 2 approvals</span></p>
+<p>Nothing on the main branch uses this route, so removing it breaks nothing today. Another open pull request starts to call it. If both merge, the product list page fails.</p>
+<div class="code"><figure><figcaption>catalog · cmd/catalog/main.go</figcaption><pre tabindex="0"><del>- mux.HandleFunc("GET /v1/products",
+    api.ListProductsHTTP)</del></pre></figure>
+<figure><figcaption>web · src/api.ts:19 · open pull request</figcaption><pre tabindex="0"><ins>+ return (await
+    fetch('/v1/products')).json();</ins></pre></figure></div>
+<p><b>Suggested fix</b> Agree on the merge order with the web team and keep the route until both changes have landed.</p></div>
+<div class="result" id="tidy"><p class="verdict"><strong>Pass</strong><span>0 must fix · 0 notes</span></p>
+<p>The orders team sorts imports, adds a README and regenerates a file. No service gains or loses anything it depends on, so AtlasLens asks for no extra approval.</p>
+<div class="code"><figure><figcaption>orders · 3 files changed</figcaption><pre tabindex="0">README.md
+internal/http/create.go
+internal/http/orders.pb.go</pre></figure></div></div>
+</div></section>
+<p class="demonote">I ran AtlasLens on the sample repositories and copied its verdicts here. Code lines are shortened to fit.</p>
+<h2>How it decides</h2><p>AtlasLens reads your repositories and lists what each one provides and uses, such as gRPC methods, HTTP routes, message topics and shared packages. It compares that list before and after a change. Every finding names the file and line on both sides, so you can check it yourself.</p>
+<p>The verdict comes from fixed rules. No AI model decides whether a change passes. When AtlasLens can’t read something that matters to the change, the answer is “incomplete”, with the reason.</p>
+<h2>What it won’t catch</h2><ul><li>A logic mistake inside one function, when nothing another service relies on has changed.</li><li>A route assembled from variables while the program runs. AtlasLens reports it as unknown.</li><li>Calls hidden in languages other than Go, JavaScript and TypeScript. For those it reads contracts such as protobuf and OpenAPI files, not the code.</li></ul>
+<h2>If you don’t have a tool for this yet</h2><ol><li>Search every repository for the method, route or topic before you remove it, including open pull requests.</li><li>Mark it as deprecated first, move the callers, then remove it in a separate release.</li><li>Ask an owner of each calling service to approve the removal.</li></ol>
+<section class="callout" id="coming-soon"><div class="label">Coming soon</div><h2>AtlasLens</h2><p>AtlasLens isn’t released yet. It will run on your own machine or build server, and work with GitHub and GitLab. I plan to publish the command line tool and local interface as open source.</p>
+<div class="actions"><a class="button primary" href="mailto:shahin.rahbari@gmail.com?subject=Tell%20me%20when%20AtlasLens%20is%20out">Email me about the release</a><a class="textlink" href="../?service=Performance%20review#brief">Discuss an architecture review</a><a href="../#guides" class="textlink">More engineering guides</a></div></section></main>
+<footer class="wrap"><a href="../../">Shahin Rahbariasl</a><a href="../">Software consulting</a></footer></body></html>

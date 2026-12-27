@@ -90,7 +90,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:no-preference){html.glide{scroll-behavior:smooth}}
 body{
   background:var(--bg);
   color:var(--text);
@@ -717,8 +717,22 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 /* nav scroll + burger */
 const nav=document.getElementById('nav'),navlinks=document.getElementById('navlinks'),burger=document.getElementById('burger');
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
-burger.onclick=()=>{navlinks.classList.toggle('open');[...burger.children].forEach(s=>s.style.transition='.3s')};
+burger.onclick=()=>navlinks.classList.toggle('open');
 navlinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navlinks.classList.remove('open'));
+/* Section links glide. Back and Forward jump straight to the saved place, so one move can't interrupt another. */
+const root=document.documentElement;let glide,goal=null,tries=0;
+const still=()=>{clearTimeout(glide);goal=null;root.classList.remove('glide')};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
+  goal=a.hash.length>1&&document.getElementById(a.hash.slice(1));tries=0;root.classList.add('glide');clearTimeout(glide);glide=setTimeout(still,4000)},true);
+/* Pinned sections change the page height on the way past, so check the landing and finish the move if it fell short. */
+addEventListener('scrollend',()=>{
+  if(!goal)return still();
+  const from=scrollY,c=getComputedStyle(goal),want=goal.getBoundingClientRect().top+from-(parseFloat(c.scrollMarginTop)||0)-(parseFloat(getComputedStyle(root).scrollPaddingTop)||0);
+  if(Math.abs(Math.min(Math.max(want,0),root.scrollHeight-innerHeight)-from)>4&&tries++<3)goal.scrollIntoView();else still();
+});
+['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,e=>{if(t!=='keydown'||e.key!=='Enter')still()},{passive:true}));
+addEventListener('popstate',()=>{if(!goal||location.hash!=='#'+goal.id)still();navlinks.classList.remove('open')});
+addEventListener('pageshow',e=>{if(e.persisted){still();navlinks.classList.remove('open')}});
 
 /* reveal on scroll */
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});

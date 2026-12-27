@@ -78,6 +78,19 @@ nav.lt.over-night .nav-cta:not(.nav-resume):hover{color:#111!important}
 .door.side img{height:auto}
 @media(min-width:1081px){.nav-links{gap:clamp(13px,1.6vw,24px)}.logo{white-space:nowrap}.nav-links a{white-space:nowrap}.nav-links .nav-cta{padding:9px 15px}}
 
+/* Phone menu. The header's blur sits on a pseudo-element: on the header itself it would trap the full-screen menu inside the bar. */
+@media(max-width:1080px){
+nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.scrolled::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav-links{overflow-y:auto;overscroll-behavior:contain;height:100dvh;bottom:auto;transform:none;opacity:0;transition:opacity .22s,visibility .22s}
+.nav-links.open{opacity:1}
+html:has(.nav-links.open){overflow:hidden}
+.burger{padding:15px 11px;margin:-15px -11px}
+.burger span{transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 /* ===== Photography: nothing in the grid is cropped except the wide opener and closer ===== */
 .album{--g:clamp(8px,1.15vw,16px);position:relative;left:50%;transform:translateX(-50%);width:100vw;padding-bottom:20px}
 .album>*{width:min(1376px,100vw - clamp(32px,4.5vw,64px));margin:0 auto var(--g)}

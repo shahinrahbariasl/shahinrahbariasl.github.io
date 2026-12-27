@@ -147,4 +147,3 @@ html:has(.nav-links.open){overflow:hidden}
 .lightbox button:hover{background:#322c3f}
 #lbX{top:18px;right:18px;font-size:17px}#lbPrev{left:18px;top:50%;translate:0 -50%}#lbNext{right:18px;top:50%;translate:0 -50%}
 @media(max-width:700px){#lbPrev,#lbNext{top:auto;bottom:16px;translate:none}.lightbox figure{margin-bottom:56px}.lightbox img{max-height:calc(100dvh - 190px)}}
-.soon{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:14.5px;line-height:1.5;color:var(--muted)}.soon img{flex:none}.soon a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

@@ -346,7 +346,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 <meta property="og:image:alt" content="Shahin Rahbariasl — code, music and photography in Toronto">
 <link rel="stylesheet" href="motion.css">
 <script defer src="motion.js"></script>
-<link rel="stylesheet" href="sequence.css"><script defer src="sequence.js"></script><link rel="stylesheet" href="paper.css"><script defer src="night.js"></script></head>
+<link rel="stylesheet" href="sequence.css"><script defer src="sequence.js"></script><link rel="stylesheet" href="atlaslens/zoom.css"><script defer src="atlaslens/zoom.js"></script>
+<link rel="stylesheet" href="paper.css"><script defer src="night.js"></script></head>
 <body class="ltb">
 
 <div id="progress"></div>
@@ -444,7 +445,25 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
     <a class="door side reveal d1" href="https://mfl-tools.vercel.app" target="_blank" rel="noopener"><img src="https://mfl-tools.vercel.app/previews/cloud.jpg" alt="" loading="lazy" width="1240" height="680"><div class="in"><span class="kind">Free tools</span><h3>MFL Tools</h3><p>Browser tools for music, code, photos &amp; AI.</p><span class="more">Open the tools ↗</span></div></a>
     <a class="door side reveal d2" href="https://mfl-store.vercel.app/?utm_source=portfolio" target="_blank" rel="noopener"><img src="https://mfl-store.vercel.app/share-producer.jpg" alt="" loading="lazy" width="1200" height="630"><div class="in"><span class="kind">Coming soon</span><h3>MFL Store</h3><p>Production packs, photo tools and starter kits.</p><span class="more">Preview the collection ↗</span></div></a>
   </div>
-  <p class="soon reveal d2"><img src="engineering/cross-repo-changes/mark.svg" alt="" width="22" height="22"><span>Also in the works: <a href="engineering/cross-repo-changes/">AtlasLens</a>, which finds code changes that would break another service.</span></p>
+  <div class="atl-card reveal d2">
+    <div class="atl-in">
+      <img class="atl-logo" src="engineering/cross-repo-changes/logo.svg" alt="AtlasLens" width="165" height="38">
+      <span class="kind">Coming soon</span>
+      <h3>See what a change would break.</h3>
+      <p>One map of every service and how they depend on each other. Pick a critical part and everything that relies on it lights up.</p>
+      <a class="more" href="engineering/cross-repo-changes/">Read the intro →</a>
+    </div>
+    <figure class="zoomer" id="zoomer">
+      <div class="zoom-view"><img src="atlaslens/z0.webp" alt="AtlasLens map of a made-up shop: 12 repositories, with everything that depends on the pricing API highlighted in red, amber and grey" width="1500" height="938" loading="lazy"></div>
+      <figcaption class="zoom-cap">In this made-up shop the pricing API is critical: 16 parts use it directly (red), and 116 rely on it in all.</figcaption>
+      <div class="zoom-bar" hidden>
+        <button type="button" data-z="-1" aria-label="Zoom out">−</button>
+        <input type="range" min="0" max="11" step="0.01" value="0" aria-label="Zoom from the whole system to the code">
+        <button type="button" data-z="1" aria-label="Zoom in">+</button>
+        <div class="zoom-levels"><button type="button" data-l="0">System</button><button type="button" data-l="4">Domain</button><button type="button" data-l="9">Component</button><button type="button" data-l="11">Code</button></div>
+      </div>
+    </figure>
+  </div>
 </section>
 
 <!-- CODE / WORK -->

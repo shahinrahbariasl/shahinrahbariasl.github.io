@@ -59,7 +59,7 @@ section.block{padding-block:clamp(68px,7.5vw,108px)}
 .nav-links{gap:13px}.nav-links a{font-size:13px}.nav-cta{padding:8px 12px}.logo{font-size:17px}
 .hero-cta .btn{padding:12px;font-size:13px}
 }
-@media(max-width:930px){
+@media(max-width:1080px){
 .nav-links{position:fixed;inset:0;background:rgba(8,8,12,.98);flex-direction:column;justify-content:center;gap:26px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
 .nav-links.open{transform:none;visibility:visible}
 .nav-links a{font-size:19px}
@@ -129,7 +129,7 @@ nav.scrolled:has(.open){backdrop-filter:none;-webkit-backdrop-filter:none}
 .hero-inner>p.lede{max-width:48%}
 .hero-inner>.eyebrow{letter-spacing:.09em}
 }
-@media(min-width:931px) and (max-width:990px){
+@media(min-width:1081px) and (max-width:990px){
 .nav-links{gap:10px}.nav-links a{font-size:12px}
 }
 @media(max-width:390px){

@@ -9,7 +9,7 @@
 <meta name="keywords" content="Shahin Rahbariasl, software engineer Toronto, senior software engineer Toronto, distributed systems engineer, Go developer Toronto, backend engineer, AdTech engineer, music producer Toronto, electronic music producer, MFL, photographer Toronto, Index Exchange" />
 <meta name="author" content="Shahin Rahbariasl" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="theme-color" content="#060609" />
+<meta name="theme-color" content="#f6f1e8" />
 <!-- IMPORTANT: change this to your real domain once you have one -->
 <link rel="canonical" href="https://shahinrahbariasl.github.io/" />
 
@@ -263,28 +263,6 @@ section.block{position:relative;padding:130px 0;z-index:3}
 
 /* ===== PHOTOGRAPHY ===== */
 #photo{background:radial-gradient(60% 60% at 15% 10%,rgba(255,177,92,.08),transparent 60%)}
-.gallery{column-count:3;column-gap:16px}
-.shot{position:relative;margin-bottom:16px;border-radius:16px;overflow:hidden;cursor:pointer;break-inside:avoid;
-  background:#15151c}
-.shot img{width:100%;display:block;transition:transform .8s var(--ease);filter:saturate(.95)}
-.shot:hover img{transform:scale(1.06)}
-.shot .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 50%);
-  opacity:0;transition:.4s;display:flex;align-items:flex-end;padding:18px}
-.shot:hover .ov{opacity:1}
-.shot .cap{font-size:14px;font-weight:500}
-.shot .cap small{display:block;color:var(--photo);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(4,4,8,.94);backdrop-filter:blur(10px);
-  display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.4s;padding:40px}
-.lb.on{opacity:1;pointer-events:auto}
-.lb img{max-width:90vw;max-height:86vh;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.6);transform:scale(.96);transition:.4s}
-.lb.on img{transform:scale(1)}
-.lb .x{position:absolute;top:26px;right:30px;font-size:30px;color:var(--muted);cursor:pointer;transition:.3s}
-.lb .x:hover{color:#fff;transform:rotate(90deg)}
-.lb .nav-b{position:absolute;top:50%;transform:translateY(-50%);font-size:40px;color:var(--muted);cursor:pointer;
-  padding:20px;transition:.3s;user-select:none}
-.lb .nav-b:hover{color:#fff}.lb .prev{left:10px}.lb .next{right:10px}
-
 /* ===== CONTACT ===== */
 #contact{padding:140px 0 90px;text-align:center}
 .contact-h{font-family:'Space Grotesk';font-weight:700;font-size:clamp(40px,7vw,86px);line-height:1;letter-spacing:-.03em;margin-bottom:30px}
@@ -307,10 +285,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
   .now,.init{grid-template-columns:1fr}
   .player{grid-template-columns:1fr;gap:28px}
   .cover{max-width:260px}
-  .gallery{column-count:2}
 }
 @media(max-width:560px){
-  .gallery{column-count:1}.metrics{grid-template-columns:1fr 1fr}
+  .metrics{grid-template-columns:1fr 1fr}
   section.block{padding:90px 0}
 }
 /* ===== APPLE-STYLE MOTION LAYER ===== */
@@ -369,19 +346,20 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 <meta property="og:image:alt" content="Shahin Rahbariasl — code, music and photography in Toronto">
 <link rel="stylesheet" href="motion.css">
 <script defer src="motion.js"></script>
-<link rel="stylesheet" href="sequence.css"><script defer src="sequence.js"></script></head>
-<body>
+<link rel="stylesheet" href="sequence.css"><script defer src="sequence.js"></script><link rel="stylesheet" href="paper.css"><script defer src="night.js"></script></head>
+<body class="ltb">
 
 <div id="progress"></div>
 
 
 <!-- NAV -->
-<nav id="nav">
+<nav id="nav" class="lt">
   <div class="nav-inner">
     <a href="#top" class="logo"><span class="dot"></span> Shahin Rahbariasl</a>
     <div class="burger" id="burger" role="button" tabindex="0" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></div>
     <div class="nav-links" id="navlinks">
       <a href="#work">Work</a>
+      <a href="engineering/" class="consult">Consulting</a>
       <a href="#research">Publications</a>
       <a href="https://mfl-tools.vercel.app" target="_blank" rel="noopener">MFL Tools ↗</a>
       <a href="https://mfl-store.vercel.app/?utm_source=portfolio" target="_blank" rel="noopener">Store ↗</a>
@@ -394,7 +372,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header class="hero lt" id="top">
   <div class="hero-aurora"></div>
 
   <div class="hero-grad"></div>
@@ -413,9 +391,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
     <p class="lede">Engineer by training, artist by instinct. <b>Go systems</b> that power <b>real-time ad auctions</b>. Music released as <b>MFL</b>. Light caught through a lens. Three crafts, one obsession — getting the details right.</p>
     <div class="hero-cta">
       <a href="#work" class="btn btn-primary">Explore my work →</a>
+      <a href="engineering/" class="btn btn-teal">Software consulting</a>
       <a href="#music" class="btn btn-ghost">▶ Listen to MFL</a>
-      <a href="engineering/" class="btn btn-ghost" style="border-color:rgba(22,194,163,.45);color:var(--code)">Software consulting</a>
-    </div>
+          </div>
   </div>
   <div class="sculpt">
     <canvas id="form" aria-hidden="true"></canvas>
@@ -430,7 +408,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 </header>
 
 <!-- ABOUT -->
-<section class="block wrap" id="about">
+<section class="block wrap lt" id="about">
   <div class="tag reveal"><span class="bar" style="background:linear-gradient(90deg,var(--code),var(--music),var(--photo))"></span> The craft</div>
   <h2 class="h2 reveal d1">Three disciplines.<br>One way of seeing.</h2>
   <p class="sub reveal d2">A distributed system, a track, a frame — all the same pursuit: structure that feels effortless, and detail that rewards a second look.</p>
@@ -450,8 +428,27 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
   </div>
 </section>
 
+<!-- MFL SOFTWARE SOLUTIONS -->
+<section class="block wrap lt" id="mfl">
+  <div class="tag code reveal"><span class="bar"></span> MFL Software Solutions</div>
+  <h2 class="h2 reveal d1">Built for you, or ready to use.</h2>
+  <p class="sub reveal d2">Hire me to build custom software, use my free tools, or see what’s coming to the store.</p>
+  <div class="doors">
+    <div class="door main reveal">
+      <span class="kind">Software consulting · Toronto</span>
+      <h3>Custom software for complex workflows.</h3>
+      <p>I work directly with founders, agencies and engineering teams to build web applications, connect business systems and fix bottlenecks in production.</p>
+      <svg viewBox="0 0 640 190" role="img" aria-label="Your systems connected through one custom workflow"><g fill="none" stroke-width="1.8"><path d="M118 95H262 M378 95C450 95 440 32 502 32 M378 95H502 M378 95C450 95 440 158 502 158" stroke="#ffffff26"/><path class="flowline" d="M118 95H262 M378 95C450 95 440 32 502 32 M378 95H502 M378 95C450 95 440 158 502 158" stroke="#62e4cb"/></g><g transform="translate(64 95)"><rect x="-58" y="-19" width="116" height="38" rx="11" fill="#0c2320" stroke="#9cc8ff" stroke-opacity=".65"/><text text-anchor="middle" y="5" fill="#9cc8ff" font-size="14" font-weight="600" font-family="LocalSpace,sans-serif">Your orders</text></g><g transform="translate(320 95)"><rect x="-58" y="-19" width="116" height="38" rx="11" fill="#0c2320" stroke="#62e4cb" stroke-opacity=".65"/><text text-anchor="middle" y="5" fill="#62e4cb" font-size="14" font-weight="600" font-family="LocalSpace,sans-serif">Workflow</text></g><g transform="translate(560 32)"><rect x="-58" y="-19" width="116" height="38" rx="11" fill="#0c2320" stroke="#ffc27e" stroke-opacity=".65"/><text text-anchor="middle" y="5" fill="#ffc27e" font-size="14" font-weight="600" font-family="LocalSpace,sans-serif">Billing</text></g><g transform="translate(560 95)"><rect x="-58" y="-19" width="116" height="38" rx="11" fill="#0c2320" stroke="#cda6ff" stroke-opacity=".65"/><text text-anchor="middle" y="5" fill="#cda6ff" font-size="14" font-weight="600" font-family="LocalSpace,sans-serif">Inventory</text></g><g transform="translate(560 158)"><rect x="-58" y="-19" width="116" height="38" rx="11" fill="#0c2320" stroke="#9cf0c0" stroke-opacity=".65"/><text text-anchor="middle" y="5" fill="#9cf0c0" font-size="14" font-weight="600" font-family="LocalSpace,sans-serif">Reports</text></g></svg>
+      <ul><li>Web apps &amp; operations software</li><li>APIs &amp; integrations</li><li>Accounts &amp; permissions</li><li>Performance reviews</li></ul>
+      <div class="go"><a class="btn btn-lite" href="engineering/#brief">Start a project →</a><a class="btn btn-line" href="engineering/">See services &amp; past work</a></div>
+    </div>
+    <a class="door side reveal d1" href="https://mfl-tools.vercel.app" target="_blank" rel="noopener"><img src="https://mfl-tools.vercel.app/previews/cloud.jpg" alt="" loading="lazy" width="1240" height="680"><div class="in"><span class="kind">Free tools</span><h3>MFL Tools</h3><p>Browser tools for music, code, photos &amp; AI.</p><span class="more">Open the tools ↗</span></div></a>
+    <a class="door side reveal d2" href="https://mfl-store.vercel.app/?utm_source=portfolio" target="_blank" rel="noopener"><img src="https://mfl-store.vercel.app/share-producer.jpg" alt="" loading="lazy" width="1200" height="630"><div class="in"><span class="kind">Coming soon</span><h3>MFL Store</h3><p>Production packs, photo tools and starter kits.</p><span class="more">Preview the collection ↗</span></div></a>
+  </div>
+</section>
+
 <!-- CODE / WORK -->
-<section class="block wrap" id="work">
+<section class="block wrap lt" id="work">
   <div class="tag code reveal"><span class="bar"></span> 01 — Engineering</div>
   <h2 class="h2 reveal d1">Systems at internet scale.</h2>
   <p class="sub reveal d2">Designing distributed systems in mission-critical production at internet scale — currently leading a company-wide authorization &amp; identity rebuild at one of the world's largest independent ad exchanges.</p>
@@ -568,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 </section>
 
 <!-- MUSIC -->
-<section class="block wrap" id="music">
+<section class="block wrap night" id="music" data-in="190" data-out="200">
   <div class="tag music reveal"><span class="bar"></span> 02 — Sound</div>
   <h2 class="h2 reveal d1">MFL.</h2>
   <p class="sub reveal d2">Dark electronic out of Toronto. The same instinct for structure and detail, tuned to a different frequency. Latest album: <em style="color:var(--music);font-style:normal">Velvet Catastrophe</em> (2025).</p>
@@ -655,11 +652,17 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 </section>
 
 <!-- PHOTOGRAPHY -->
-<section class="block wrap" id="photo">
+<section class="block wrap lt" id="photo">
   <div class="tag photo reveal"><span class="bar"></span> 03 — Light</div>
   <h2 class="h2 reveal d1">Through the lens.</h2>
   <p class="sub reveal d2">A selection of frames. Composition is architecture you can see — geometry, light, and the patience to wait for the moment.</p>
-  <div class="gallery" id="gallery"></div>
+  <div class="album" id="gallery">
+  <div class="bleed"><button class="frame " data-photo="last-light" style="--r:1.3333" aria-label="View Last light full size"><img src="photos/last-light.jpg" srcset="photos/last-light-900.webp 900w, photos/last-light.jpg 2016w" sizes="100vw" width="2016" height="1512" alt="Silhouette of a person from behind, facing a low orange sun over the city" loading="lazy" decoding="async"><span class="plate"><b>Last light</b><i>Sunset</i></span></button></div>
+  <div class="duo"><button class="frame " data-photo="shadow-play" style="--r:0.8000" aria-label="View Shadow play full size"><img src="photos/shadow-play.jpg" srcset="photos/shadow-play-900.webp 900w, photos/shadow-play.jpg 1440w" sizes="(max-width:700px) 92vw, 38vw" width="1440" height="1800" alt="Shadows of two people cast across a wall in warm window light" loading="lazy" decoding="async"><span class="plate"><b>Shadow play</b><i>Light</i></span></button><button class="frame " data-photo="low-tide" style="--r:1.3333" aria-label="View Low tide full size"><img src="photos/low-tide.jpg" srcset="photos/low-tide-900.webp 900w, photos/low-tide.jpg 1440w" sizes="(max-width:700px) 92vw, 62vw" width="1440" height="1080" alt="Silhouette holding a sheer scarf in the wind on a wet beach at sunset" loading="lazy" decoding="async"><span class="plate"><b>Low tide</b><i>Coast</i></span></button></div>
+  <div class="towers"><div class="towers-head"><h3>Three towers</h3><p>Berlin, Seoul, Toronto. Different streets, same line in the sky.</p></div><div class="towers-row" tabindex="0" role="group" aria-label="Three city towers"><button class="frame " data-photo="berlin" style="--r:0.8000" aria-label="View Berlin full size"><img src="photos/berlin.jpg" srcset="photos/berlin-900.webp 900w, photos/berlin.jpg 1440w" sizes="(max-width:700px) 74vw, 33vw" width="1440" height="1800" alt="Berlin television tower between pastel apartment blocks" loading="lazy" decoding="async"><span class="plate"><b>Berlin</b><i>Fernsehturm</i></span></button><button class="frame " data-photo="seoul" style="--r:0.8000" aria-label="View Seoul full size"><img src="photos/seoul.jpg" srcset="photos/seoul-900.webp 900w, photos/seoul.jpg 1440w" sizes="(max-width:700px) 74vw, 33vw" width="1440" height="1800" alt="N Seoul Tower seen down a street of shop signs" loading="lazy" decoding="async"><span class="plate"><b>Seoul</b><i>N Seoul Tower</i></span></button><button class="frame " data-photo="toronto" style="--r:0.8000" aria-label="View Toronto full size"><img src="photos/toronto.jpg" srcset="photos/toronto-900.webp 900w, photos/toronto.jpg 1440w" sizes="(max-width:700px) 74vw, 33vw" width="1440" height="1800" alt="CN Tower and the Toronto skyline over the lake at dusk" loading="lazy" decoding="async"><span class="plate"><b>Toronto</b><i>CN Tower</i></span></button></div></div>
+  <div class="mosaic"><button class="frame big" data-photo="fine" style="--r:0.8001" aria-label="View Fine. full size"><img src="photos/fine.jpg" srcset="photos/fine-900.webp 900w, photos/fine.jpg 2061w" sizes="(max-width:700px) 92vw, 52vw" width="2061" height="2576" alt="White dog looking out of a large window below the word FINE on a brick wall" loading="lazy" decoding="async"><span class="plate"><b>Fine.</b><i>Street</i></span></button><button class="frame " data-photo="cn-tower" style="--r:0.8000" aria-label="View Two lines full size"><img src="photos/cn-tower.jpg" srcset="photos/cn-tower-900.webp 900w, photos/cn-tower.jpg 1440w" sizes="(max-width:700px) 46vw, 26vw" width="1440" height="1800" alt="CN Tower beside the curve of a dark lamp post against a blue sky" loading="lazy" decoding="async"><span class="plate"><b>Two lines</b><i>CN Tower</i></span></button><button class="frame " data-photo="bay-street" style="--r:0.8000" aria-label="View Bay St full size"><img src="photos/bay-street.jpg" srcset="photos/bay-street-900.webp 900w, photos/bay-street.jpg 1440w" sizes="(max-width:700px) 46vw, 26vw" width="1440" height="1800" alt="Multicoloured illuminated sign glowing on a dark building at Bay Street" loading="lazy" decoding="async"><span class="plate"><b>Bay St</b><i>Night</i></span></button><button class="frame " data-photo="red-room" style="--r:0.8000" aria-label="View Red room full size"><img src="photos/red-room.jpg" srcset="photos/red-room-900.webp 900w, photos/red-room.jpg 1440w" sizes="(max-width:700px) 46vw, 26vw" width="1440" height="1800" alt="Concert crowd silhouetted in red light beneath a circular ceiling rig" loading="lazy" decoding="async"><span class="plate"><b>Red room</b><i>Live</i></span></button><button class="frame " data-photo="streetcar" style="--r:0.8000" aria-label="View Streetcar full size"><img src="photos/streetcar.jpg" srcset="photos/streetcar-900.webp 900w, photos/streetcar.jpg 1440w" sizes="(max-width:700px) 46vw, 26vw" width="1440" height="1800" alt="Toronto streetcar passing a blue glass tower" loading="lazy" decoding="async"><span class="plate"><b>Streetcar</b><i>Toronto</i></span></button></div>
+  <div class="finale"><button class="frame " data-photo="breakwater" style="--r:1.5000" aria-label="View Breakwater full size"><img src="photos/breakwater.jpg" srcset="photos/breakwater-900.webp 900w, photos/breakwater.jpg 1440w" sizes="(max-width:1400px) 100vw, 1376px" width="1440" height="960" alt="Person in a cap on a rock as waves break around it under a turquoise sky" loading="lazy" decoding="async"><span class="plate"><b>Breakwater</b><i>Coast</i></span></button></div>
+</div>
   <h3 class="display reveal" style="font-size:20px;margin-top:40px">Tools for visual artists</h3>
   <div class="init" style="margin-top:22px">
     <a class="icard reveal" href="https://mfl-tools.vercel.app/photo-studio/" target="_blank" rel="noopener" style="border-left-color:#ffb485">
@@ -685,7 +688,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 </section>
 
 <!-- CONTACT -->
-<section class="wrap" id="contact">
+<section class="wrap lt" id="contact">
   <div class="tag reveal" style="justify-content:center"><span class="bar" style="background:linear-gradient(90deg,var(--code),var(--music),var(--photo))"></span> Let's talk</div>
   <h2 class="contact-h reveal d1">Let's <span class="g">work</span><br>together.</h2>
   <p class="sub reveal d2" style="margin:0 auto">Open to interesting problems in distributed systems and AdTech — and always up for a collaboration on sound or image.</p>
@@ -698,15 +701,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Shahin Rahbariasl · Code · Music · Photography · Crafted in Toronto</footer>
+<footer class="lt">© <span id="yr"></span> Shahin Rahbariasl · Code · Music · Photography · Crafted in Toronto</footer>
 
 <!-- LIGHTBOX -->
-<div class="lb" id="lb">
-  <span class="x" id="lbX">✕</span>
-  <span class="nav-b prev" id="lbPrev">‹</span>
-  <img id="lbImg" src="" alt="" />
-  <span class="nav-b next" id="lbNext">›</span>
-</div>
+<dialog class="lightbox" id="lb" aria-label="Photo viewer">
+  <button id="lbX" aria-label="Close photo">✕</button>
+  <button id="lbPrev" aria-label="Previous photo">‹</button>
+  <figure><img id="lbImg" alt="" draggable="false"><figcaption id="lbCap" aria-live="polite"></figcaption></figure>
+  <button id="lbNext" aria-label="Next photo">›</button>
+</dialog>
 
 <script>
 /* ===== EVERGREEN VALUES — auto-update so the site never goes stale ===== */
@@ -726,41 +729,21 @@ const waves=document.getElementById('waves');
 for(let i=0;i<48;i++){const s=document.createElement('span');s.style.animationDelay=(i*0.04)+'s';
   s.style.animationDuration=(0.8+Math.random()*0.9)+'s';waves.appendChild(s);}
 
-/* photography gallery (placeholder images via picsum — swap with your own) */
-const shots=[
- {s:'shahin-mono-7',cat:'Street',t:'Geometry / Toronto',r:'600/800'},
- {s:'shahin-light-2',cat:'Light',t:'Golden hour',r:'600/520'},
- {s:'shahin-arch-19',cat:'Architecture',t:'Lines & shadow',r:'600/720'},
- {s:'shahin-port-44',cat:'Portrait',t:'Quiet moment',r:'600/760'},
- {s:'shahin-land-31',cat:'Landscape',t:'Horizon',r:'600/440'},
- {s:'shahin-night-8',cat:'Night',t:'Neon & rain',r:'600/800'},
- {s:'shahin-min-12',cat:'Minimal',t:'Negative space',r:'600/560'},
- {s:'shahin-tex-5',cat:'Detail',t:'Texture study',r:'600/680'},
- {s:'shahin-city-27',cat:'Urban',t:'Concrete & glass',r:'600/520'}
-];
-const gallery=document.getElementById('gallery');const srcs=[];
-shots.forEach((sh,i)=>{
-  const url=`https://picsum.photos/seed/${sh.s}/${sh.r.replace('/','/')}`;
-  srcs.push(`https://picsum.photos/seed/${sh.s}/1200/1500`);
-  const div=document.createElement('div');div.className='shot reveal';div.dataset.i=i;div.setAttribute('role','button');div.tabIndex=0;div.setAttribute('aria-label',sh.t);
-  div.style.transitionDelay=((i%3)*0.08)+'s';
-  div.innerHTML=`<img loading="lazy" src="${url}" alt="${sh.t}"/><div class="ov"><div class="cap"><small>${sh.cat}</small>${sh.t}</div></div>`;
-  gallery.appendChild(div);
-  io.observe(div);
-});
+/* photography: the full-size view uses the original pixels */
+const gallery=document.getElementById('gallery'),frames=[...gallery.querySelectorAll('.frame')];
 
 /* lightbox */
-const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');let cur=0;
-function open(i){cur=i;lbImg.src=srcs[i];lb.classList.add('on');document.body.style.overflow='hidden';}
-function close(){lb.classList.remove('on');document.body.style.overflow='';}
-function move(d){cur=(cur+d+srcs.length)%srcs.length;lbImg.src=srcs[cur];}
-gallery.addEventListener('click',e=>{const s=e.target.closest('.shot');if(s)open(+s.dataset.i);});
-document.getElementById('lbX').onclick=close;
-document.getElementById('lbNext').onclick=()=>move(1);
-document.getElementById('lbPrev').onclick=()=>move(-1);
-lb.onclick=e=>{if(e.target===lb)close();};
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);});
-
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');let cur=0;
+function show(i){cur=(i+frames.length)%frames.length;const f=frames[cur],im=f.querySelector('img');
+  lbImg.src='photos/'+f.dataset.photo+'.jpg';lbImg.alt=im.alt;lbCap.innerHTML=f.querySelector('.plate').innerHTML+'<span>'+(cur+1)+' / '+frames.length+'</span>';}
+frames.forEach((f,i)=>f.onclick=()=>{show(i);lb.showModal();document.body.style.overflow='hidden'});
+lb.addEventListener('close',()=>{document.body.style.overflow='';frames[cur].focus({preventScroll:true});frames[cur].scrollIntoView({block:'nearest',inline:'nearest'})});
+document.getElementById('lbX').onclick=()=>lb.close();
+document.getElementById('lbNext').onclick=()=>show(cur+1);
+document.getElementById('lbPrev').onclick=()=>show(cur-1);
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=null;lb.addEventListener('pointerdown',e=>sx=e.clientX);lb.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)show(cur+(e.clientX<sx?1:-1));sx=null});
 </script>
 </body>
 </html>

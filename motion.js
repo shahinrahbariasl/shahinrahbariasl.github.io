@@ -3,7 +3,7 @@
   const hero = $('.hero'), canvas = $('#form'), ctx = canvas.getContext('2d');
   const picker = $('.picker'), keys = Array.from(picker.children), play = $('.playform');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = [[59,236,204],[191,136,255],[255,183,96]];
+  const colors = [[8,122,103],[116,49,207],[176,92,8]];
   let scene = 0, playing = !reduce.matches, onScreen = false, frame = 0, last = 0;
   let time = 0, elapsed = 0, angle = 0, target = 0, drag = null, scroll = 0;
   const weight = [1,0,0], velocity = [0,0,0];
@@ -54,7 +54,7 @@
     ctx.fillStyle=glow;ctx.fillRect(-290,-260,580,520);
     const stroke=ctx.createLinearGradient(-205,-92,200,60);
     stroke.addColorStop(0,tint(.8,.68));stroke.addColorStop(.24,tint(1,.96));
-    stroke.addColorStop(.4,'#edffff');stroke.addColorStop(.56,tint(.9,.82));
+    stroke.addColorStop(.4,tint(.6,1));stroke.addColorStop(.56,tint(.9,.82));
     stroke.addColorStop(.79,tint(.61,.8));stroke.addColorStop(1,tint(1,.96));
     const glass=ctx.createLinearGradient(-180,170,125,-160);
     glass.addColorStop(0,tint(.14,.86));glass.addColorStop(.36,tint(.45,.56));glass.addColorStop(.54,tint(.22,.89));glass.addColorStop(.86,tint(.06,.98));glass.addColorStop(1,tint(.84,.47));

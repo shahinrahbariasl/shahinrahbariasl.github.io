@@ -1,0 +1,26 @@
+
+:root{color-scheme:light;--pg:#f6f1e8;--ink:#17171c;--copy:#4c4c56;--muted:#62626c;--line:#ded5c6;--teal:#08705f;--panel:#fffdf8}
+html{background:var(--pg);overflow-x:clip}
+body{background:radial-gradient(ellipse 52% 650px at 82% 265px,#bfe3d57a,transparent),radial-gradient(ellipse 49% 650px at 10% 40px,#e2cdf07a,transparent),var(--pg)}
+header{background:#f6f1e8e0;border-color:var(--line);transition:background .35s,color .35s,border-color .35s}
+header:not(.over-night) .button:hover,main .band:not(.night) .button:not(.primary):hover,.pitch .button:not(.primary):hover,.guide .button:not(.primary):hover{background:#fff}
+.button{border-color:#bdb3a3}
+.primary{background:#08705f;color:#fff}.primary:hover{background:#0a5a4d}
+nav .button{border-color:#08705f80}
+.pitch .textlink{text-decoration-color:#a59c8f}
+.textlink,.offerings a{text-decoration-color:#08705f66}
+input,select,textarea{background-color:#fffdf8;border-color:#bdb3a3}
+select{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%23444' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.career span,.career p{color:#5c5c66}
+.guide .callout{background:radial-gradient(ellipse at right top,#cfe9df,transparent 65%),#fffdf8}
+.guide tbody tr:hover{background:#08705f0d}
+/* the live demo stays a dark instrument on the paper */
+.demo,.night,header.over-night{color-scheme:dark;--ink:#f6f6f9;--copy:#c2c5cd;--muted:#a3a7b3;--line:#2b3436;--teal:#4fe3c4;--panel:#101918;color:var(--ink)}
+.demo{box-shadow:0 30px 70px -26px #14302c99,inset 0 1px #fff1}
+:is(.demo,.night) .button{border-color:#4b5a59}:is(.demo,.night) .button:hover{background:#ffffff14;border-color:#8a9a98}
+header.over-night{background:#081412e0;border-color:#ffffff1c}header.over-night .button{border-color:#4fe3c466}header.over-night .button:hover{background:#ffffff14}
+.night{position:relative;isolation:isolate;border-top:0;padding:330px 0}
+.night+.band{border-top:0;padding-top:24px}
+.night:before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+background:radial-gradient(46% 620px at 84% 560px,#1a5c5033,transparent),linear-gradient(180deg,var(--pg) 0,#e6ebdf 40px,#c3dbcf 85px,#8dbdb0 135px,#4f8b80 182px,#235349 226px,#0f2b27 268px,#081412 320px,#081412 calc(100% - 320px),#102b28 calc(100% - 268px),#2a5650 calc(100% - 226px),#5f9288 calc(100% - 182px),#a0c6ba calc(100% - 135px),#d3e2d6 calc(100% - 85px),#ebeee3 calc(100% - 40px),var(--pg) 100%)}
+.night #choices button{border-left-color:#34413f}

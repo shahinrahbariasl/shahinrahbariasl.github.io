@@ -450,56 +450,47 @@
             </article>
             <article
               id="exchange"
-              data-title="Real-time auctions"
-              data-org="Index Exchange"
+              data-title="Low-latency services"
+              data-org="Distributed systems"
             >
-              <div class="label">Index Exchange · Senior Software Engineer</div>
-              <h3>Keeping real-time auctions within their latency budget</h3>
+              <div class="label">Distributed systems</div>
+              <h3>Keeping parallel requests within a latency budget</h3>
               <p>
-                A single auction can fan out to many demand partners. The
-                exchange has to process the replies while the original request
-                is still within its latency budget.
+                One incoming request can fan out to many other services. The
+                system has to collect the replies and answer while the original
+                request is still within its latency budget.
               </p>
               <p>
-                I architect core Go services on that request path. My earlier
-                work included the storage layer, Kafka pipelines and the Grafana
-                and InfluxDB monitoring stack used to track service behavior.
+                I design Go services for that kind of request path, along with
+                the storage, Kafka pipelines and monitoring around it.
               </p>
-              <div class="callout"><b>How it works</b><p>The services collect bids in parallel across a distributed exchange, while the monitoring stack helps engineers trace slow requests.</p></div>
-              <p class="tools">Go · Kafka · Aerospike · MariaDB · Grafana</p>
+              <div class="callout"><b>How it works</b><p>Calls run in parallel under a shared deadline. Late replies are dropped, and monitoring shows which dependency was slow.</p></div>
+              <p class="tools">Go · Kafka · Grafana · Kubernetes</p>
               <a class="textlink" href="https://mfl-tools.vercel.app/loadlab/"
-                >Try my independent traffic simulator</a
+                >Try my traffic simulator</a
               >
             </article>
             <article
               id="identity"
-              data-title="Authorization platform"
-              data-org="Index Exchange"
+              data-title="Access control"
+              data-org="Identity &amp; permissions"
             >
-              <div class="label">Index Exchange · Senior Software Engineer</div>
-              <h3>Rebuilding access control across accounts</h3>
+              <div class="label">Identity &amp; permissions</div>
+              <h3>Changing permissions without locking people out</h3>
               <p>
                 A user can belong to several accounts and have different
                 permissions in each. The challenge is to move existing customers
-                to the new rules while the product stays in use.
+                to new rules while the product stays in use.
               </p>
               <p>
-                I lead the authorization and identity rebuild. My work covers
-                the per-account permission model, the user API, account data
-                services and the migrations needed to move existing records
-                safely.
+                I design per-account permission models, the APIs that enforce
+                them and the migrations that move existing records safely.
               </p>
-              <div class="callout">
-                <b>Engineering scope</b>
-                <p>
-                  Identity management, policy evaluation, API access and the
-                  deployment of policy changes across services.
-                </p>
-              </div>
-              <p class="tools">
-                Go · OPA/Rego · Keycloak · GraphQL · Hasura · Kubernetes · Argo
-                CD
-              </p>
+              <div class="callout"><b>What’s included</b><p>Sign-in, permission rules, API access and a way to test a rule change before it reaches customers.</p></div>
+              <p class="tools">Go · Open Policy Agent · GraphQL · Kubernetes</p>
+              <a class="textlink" href="multi-tenant-authorization/"
+                >Read the permissions guide</a
+              >
             </article>
             <article
               id="cloud"
@@ -647,9 +638,8 @@
             <p>
               I specialize in Go services, distributed systems and real-time
               data. My work spans product development, infrastructure and
-              technical leadership, from building a publisher product at a
-              startup to leading an authorization rebuild across a global
-              platform.
+              technical leadership, from building a product at a
+              startup to designing services that handle heavy traffic.
             </p>
             <div class="actions">
               <a
